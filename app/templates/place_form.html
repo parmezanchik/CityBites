@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="sidebox">
+      <div class="side-title">Mode</div>
+      <div style="font-weight:900; font-size:16px;">
+        {% if mode=="edit" %}Edit place{% else %}New place{% endif %}
+      </div>
+      <div class="muted" style="margin-top:6px; line-height:1.6;">
+        Заповни поля коротко й конкретно — нотатка повинна допомагати “вибрати швидко”, а не бути романом 🙂
+      </div>
+    </div>
+
+    <div class="sidebox">
+      <div class="side-title">Quick actions</div>
+      <div class="side-actions">
+        <a class="btn btn-ghost" href="/places">← Back to list</a>
+        {% if mode == "edit" and place %}
+          <form method="post" action="/places/{{ place.id }}/delete" class="inline">
+            <button class="btn btn-danger" type="submit">Delete</button>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="sidebox">
+      <div class="side-title">Good note examples</div>
+      <div class="help">
+        • “Flat white + булочка, тихо зранку”<br/>
+        • “Піцца маргарита, брати на виніс”<br/>
+        • “Є розетки, норм для роботи”<br/>
+        • “Після 18:00 черги”
+      </div>
+    </div>
+  </aside>
+
+  <section class="main">
+    <div class="pagehead">
+      <div>
+        <h2 style="margin:0;">
+          {% if mode=="edit" %}Update details{% else %}Add a new place{% endif %}
+        </h2>
+        <div class="muted" style="margin-top:6px;">
+          Поля <b>Name</b> і <b>City</b> обовʼязкові. Rating — від 0 до 5.
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">Owner: {{ user.username }}</div>
+        <div class="stat">{% if mode=="edit" %}Editing{% else %}Creating{% endif %}</div>
+      </div>
+    </div>
+
+    <div class="card formwrap">
+      {% if error %}
+        <div class="alert">{{ error }}</div>
+      {% endif %}
+
+      <form method="post"
+        action="{% if mode=='edit' %}/places/{{ place.id }}/edit{% else %}/places/new{% endif %}"
+        class="form">
+
+        <div class="formgrid">
+          <div>
+            <label>Name</label>
+            <input name="name" required value="{{ place.name if place else '' }}" placeholder="Напр. Coffee Room" />
+          </div>
+
+          <div>
+            <label>City</label>
+            <input name="city" required value="{{ place.city if place else '' }}" placeholder="Напр. Kraków" />
+          </div>
+
+          <div>
+            <label>Category</label>
+            <select name="category" required>
+              {% set c = place.category if place else 'cafe' %}
+              <option value="cafe" {% if c=='cafe' %}selected{% endif %}>Cafe</option>
+              <option value="bar" {% if c=='bar' %}selected{% endif %}>Bar</option>
+              <option value="food" {% if c=='food' %}selected{% endif %}>Food</option>
+              <option value="other" {% if c=='other' %}selected{% endif %}>Other</option>
+            </select>
+          </div>
+
+          <div>
+            <label>Rating (0..5)</label>
+            <input name="rating" type="number" step="0.1" min="0" max="5" required
+              value="{{ place.rating if place else 4.5 }}" />
+          </div>
+        </div>
+
+        <div>
+          <label>Note</label>
+          <textarea name="note" rows="6" placeholder="1–2 речення: що брати / чому зайшло / коли краще приходити">{{ place.note if place else '' }}</textarea>
+        </div>
+
+        <div class="row gap" style="flex-wrap:wrap;">
+          <button class="btn btn-primary" type="submit">Save</button>
+          <a class="btn btn-ghost" href="/places">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </section>
+</div>
+
+{% endblock %}

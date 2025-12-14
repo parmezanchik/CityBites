@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ title if title else "CityBites" }}</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container header">
+      <a class="brand" href="/">
+        <span class="mark"></span>
+        <span>CityBites</span>
+      </a>
+
+      <nav class="nav">
+        {% if user %}
+          <a href="/places">Places</a>
+          <form method="post" action="/logout" class="inline">
+            <button class="btn btn-primary" type="submit">Logout</button>
+          </form>
+        {% else %}
+          <a href="/login">Login</a>
+          <a class="btn btn-primary" href="/register">Register</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <div class="toast" id="toast" aria-live="polite"></div>
+
+  <footer class="footer">
+    <div class="container muted">© 2025 CityBites</div>
+  </footer>
+</body>
+</html>

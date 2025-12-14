@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="sidebox">
+      <div class="side-title">Quick actions</div>
+      <div class="side-actions">
+        {% if user %}
+          <a class="btn btn-primary" href="/places">Open places</a>
+          <a class="btn btn-ghost" href="/places/new">Add a place</a>
+        {% else %}
+          <a class="btn btn-primary" href="/register">Create account</a>
+          <a class="btn btn-ghost" href="/login">Login</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="sidebox">
+      <div class="side-title">What is CityBites</div>
+      <div class="muted" style="line-height:1.6;">
+        Приватний список закладів: назва, місто, категорія, рейтинг, нотатка.
+        Потім — пошук і фільтри, щоб швидко знайти “те саме місце”.
+      </div>
+      <div class="chips" style="margin-top:10px;">
+        <span class="chip">search</span>
+        <span class="chip">filters</span>
+        <span class="chip">pagination</span>
+        <span class="chip">toast</span>
+      </div>
+    </div>
+  </aside>
+
+  <section class="main">
+    <div class="pagehead">
+      <div>
+        <h1 class="h1">Місця, які ти реально любиш.</h1>
+        <div class="muted">Без “збережених постів”, без хаосу — тільки твій короткий гайд.</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">⭐ рейтинг 0..5</div>
+        <div class="stat">🏷️ категорії</div>
+        <div class="stat">🔎 пошук</div>
+      </div>
+    </div>
+
+    <div class="card soft">
+      <div class="row between" style="flex-wrap:wrap;">
+        <div>
+          <div class="title" style="margin:0;">Як користуватись</div>
+          <div class="muted" style="margin-top:6px;">
+            Додавай місце → пиши нотатку конкретно → фільтруй за містом/категорією/рейтингом.
+          </div>
+        </div>
+        {% if user %}
+          <a class="btn btn-primary" href="/places/new">+ Add place</a>
+        {% endif %}
+      </div>
+
+      <div class="empty" style="margin-top:14px;">
+        Приклад нотатки: <b>що взяти</b>, <b>коли найменше людей</b>, <b>ціна</b>, <b>чи є розетки</b>.
+      </div>
+    </div>
+  </section>
+</div>
+
+{% endblock %}
